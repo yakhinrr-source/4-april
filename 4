@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Обратный отсчёт до 4 апреля 2026</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .countdown-box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-size: 32px;
+    }
+
+    .timer {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .time-block {
+      background: rgba(255,255,255,0.12);
+      padding: 20px;
+      border-radius: 16px;
+      min-width: 100px;
+    }
+
+    .number {
+      font-size: 42px;
+      font-weight: bold;
+    }
+
+    .label {
+      margin-top: 8px;
+      font-size: 16px;
+      opacity: 0.85;
+    }
+
+    .finished {
+      font-size: 28px;
+      color: #22c55e;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="countdown-box">
+    <h1>До 4 апреля 2026 осталось:</h1>
+    <div id="timer" class="timer">
+      <div class="time-block">
+        <div id="days" class="number">0</div>
+        <div class="label">дней</div>
+      </div>
+      <div class="time-block">
+        <div id="hours" class="number">0</div>
+        <div class="label">часов</div>
+      </div>
+      <div class="time-block">
+        <div id="minutes" class="number">0</div>
+        <div class="label">минут</div>
+      </div>
+      <div class="time-block">
+        <div id="seconds" class="number">0</div>
+        <div class="label">секунд</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const targetDate = new Date("2026-04-04T00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("timer").innerHTML =
+          '<div class="finished">Дата наступила!</div>';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
